@@ -281,35 +281,25 @@ git checkout marc
 
 ### 5.3 Première récupération de sa branche
 
-Les branches de l'équipe doivent être créées et publiées sur GitHub avant que les collaborateurs puissent les récupérer.
+### 5.3 Première récupération de sa branche
 
-**Étape 1 – Création des branches par la responsable du dépôt**
+Les branches de tous les membres ont déjà été créées et publiées sur GitHub.
 
-Depuis la branche `main`, créer les quatre branches :
+Chaque collaborateur doit simplement récupérer les branches distantes et accéder à sa propre branche.
+
+**Étape 1 – Récupérer les branches distantes**
+
+Après avoir cloné le dépôt, exécuter :
 
 ```bash
-git checkout main
-git branch victoire
-git branch maelle
-git branch marc
-git branch bercine
+git fetch --all
 ```
 
-**Étape 2 – Publication des branches sur GitHub**
+Cette commande permet de récupérer les informations de toutes les branches disponibles sur GitHub.
 
-Envoyer chaque branche sur le dépôt distant :
-
-```bash
-git push -u origin victoire
-git push -u origin maelle
-git push -u origin marc
-git push -u origin bercine
-```
-
-**Étape 3 – Vérification des branches distantes**
+**Étape 2 – Vérifier les branches disponibles**
 
 ```bash
-git fetch --all --prune
 git branch -r
 ```
 
@@ -323,15 +313,9 @@ origin/marc
 origin/bercine
 ```
 
-**Étape 4 – Récupération par chaque collaborateur**
+**Étape 3 – Accéder à sa branche personnelle**
 
-Après avoir cloné le dépôt, chaque collaborateur doit récupérer les informations des branches distantes :
-
-```bash
-git fetch --all
-```
-
-Puis il doit créer sa branche locale en la reliant à sa branche distante.
+Chaque collaborateur doit exécuter uniquement la commande correspondant à sa branche.
 
 Pour Victoire :
 
@@ -357,11 +341,9 @@ Pour Bercine :
 git checkout -b bercine origin/bercine
 ```
 
-Cette commande crée une branche locale et la relie automatiquement à la branche distante correspondante.
+Cette commande crée automatiquement une branche locale liée à la branche distante correspondante.
 
-**Important :** chaque collaborateur doit uniquement récupérer et utiliser sa propre branche.
-
-**Étape 5 – Vérifier sa branche active**
+**Étape 4 – Vérifier sa branche active**
 
 ```bash
 git branch
@@ -376,18 +358,13 @@ Exemple pour Maëlle :
   main
 ```
 
-Une fois cette première configuration effectuée, il suffira d'utiliser :
+**Important :**
+- Les branches existent déjà sur GitHub : il ne faut pas les recréer.
+- Chaque collaborateur travaille uniquement sur sa propre branche.
+- Il ne faut pas développer directement sur `main`.
+- Après la première récupération, pour revenir sur sa branche, utiliser simplement `git checkout nom-de-votre-branche`.
+- Pour récupérer les dernières modifications de sa branche, utiliser `git pull`.
 
-```bash
-git checkout nom-de-votre-branche
-```
-
-Pour récupérer les dernières modifications de sa branche :
-
-```bash
-git pull
-```
-```
 
 ### 5.4 Créer une nouvelle branche
 
