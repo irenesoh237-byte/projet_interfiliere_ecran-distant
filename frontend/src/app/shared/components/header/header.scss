@@ -1,0 +1,38 @@
+
+.header {
+  height: 85px;
+  background: white;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  box-sizing: border-box;
+}
+
+.header h2 {
+  margin: 0;
+  color: #17263b;
+  font-size: 18px;
+}
+
+.header p {
+  margin: 5px 0 0;
+  color: #8491a3;
+  font-size: 12px;
+}
+
+.header-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  background: #27ae60;
+  border-radius: 50%;
+}

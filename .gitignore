@@ -1,0 +1,79 @@
+
+# ==============================
+# SYSTEME
+# ==============================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ==============================
+# VISUAL STUDIO CODE
+# ==============================
+.vscode/*
+!.vscode/extensions.json
+
+# ==============================
+# ANGULAR / NODE.JS
+# ==============================
+node_modules/
+dist/
+.angular/
+coverage/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# ==============================
+# PYTHON
+# ==============================
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+
+# Environnements virtuels
+.venv/
+venv/
+env/
+ENV/
+
+# Outils et caches Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+htmlcov/
+
+# ==============================
+# VARIABLES D'ENVIRONNEMENT
+# ==============================
+.env
+.env.*
+!.env.example
+
+# ==============================
+# BASES DE DONNEES LOCALES
+# ==============================
+*.db
+*.sqlite
+*.sqlite3
+
+# ==============================
+# LOGS ET FICHIERS TEMPORAIRES
+# ==============================
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+*.swo
+*.pyc
+*.pyo
+
+# ==============================
+# FICHIERS SYSTEME / IDE
+# ==============================
+.idea/
+.vs/
