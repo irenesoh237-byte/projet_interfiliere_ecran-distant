@@ -281,44 +281,112 @@ git checkout marc
 
 ### 5.3 Première récupération de sa branche
 
-Si vous venez de cloner le dépôt et que votre branche n'existe pas encore sur votre ordinateur, commencez par récupérer les branches distantes :
+Les branches de l'équipe doivent être créées et publiées sur GitHub avant que les collaborateurs puissent les récupérer.
 
-```powershell
-git fetch origin
+**Étape 1 – Création des branches par la responsable du dépôt**
+
+Depuis la branche `main`, créer les quatre branches :
+
+```bash
+git checkout main
+git branch victoire
+git branch maelle
+git branch marc
+git branch bercine
 ```
 
-Puis créez votre branche locale en la reliant à la branche distante.
+**Étape 2 – Publication des branches sur GitHub**
+
+Envoyer chaque branche sur le dépôt distant :
+
+```bash
+git push -u origin victoire
+git push -u origin maelle
+git push -u origin marc
+git push -u origin bercine
+```
+
+**Étape 3 – Vérification des branches distantes**
+
+```bash
+git fetch --all --prune
+git branch -r
+```
+
+Les branches suivantes doivent apparaître :
+
+```text
+origin/main
+origin/victoire
+origin/maelle
+origin/marc
+origin/bercine
+```
+
+**Étape 4 – Récupération par chaque collaborateur**
+
+Après avoir cloné le dépôt, chaque collaborateur doit récupérer les informations des branches distantes :
+
+```bash
+git fetch --all
+```
+
+Puis il doit créer sa branche locale en la reliant à sa branche distante.
 
 Pour Victoire :
 
-```powershell
+```bash
 git checkout -b victoire origin/victoire
 ```
 
 Pour Maëlle :
 
-```powershell
+```bash
 git checkout -b maelle origin/maelle
-```
-
-Pour Bercine :
-
-```powershell
-git checkout -b bercine origin/bercine
 ```
 
 Pour Marc :
 
-```powershell
+```bash
 git checkout -b marc origin/marc
 ```
 
-Ces commandes sont à utiliser uniquement lors de la première récupération de votre branche.
+Pour Bercine :
 
-Ensuite, pour y revenir, utilisez simplement :
+```bash
+git checkout -b bercine origin/bercine
+```
 
-```powershell
+Cette commande crée une branche locale et la relie automatiquement à la branche distante correspondante.
+
+**Important :** chaque collaborateur doit uniquement récupérer et utiliser sa propre branche.
+
+**Étape 5 – Vérifier sa branche active**
+
+```bash
+git branch
+```
+
+La branche active est indiquée par une étoile `*`.
+
+Exemple pour Maëlle :
+
+```text
+* maelle
+  main
+```
+
+Une fois cette première configuration effectuée, il suffira d'utiliser :
+
+```bash
 git checkout nom-de-votre-branche
+```
+
+Pour récupérer les dernières modifications de sa branche :
+
+```bash
+git pull
+```
 ```
 
 ### 5.4 Créer une nouvelle branche
